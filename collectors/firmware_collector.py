@@ -79,7 +79,10 @@ class FirmwareCollector:
                 current_labels.update({"serial": fw_item.get('SerialNumber') or 'n/a'})
 
                 if "Manufacturer" in fw_item:
-                    current_labels.update({"item_manufacturer": fw_item['Manufacturer']})
+                    manufacturer = fw_item["Manufacturer"]
+                    current_labels["item_manufacturer"] = (
+                        "n/a" if manufacturer is None else manufacturer
+                    )
 
                 if "Version" in fw_item:
                     version = fw_item['Version']
